@@ -4,5 +4,7 @@ arxiv
 duckduckgo-search
 ddgs
 langchain-core
+langchain-groq
 PyMuPDF
 chromadb
+streamlit

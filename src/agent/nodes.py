@@ -14,7 +14,10 @@ all_tools = [arxivsearch, googlesearch, pdfreader,save_summary_to_memory,retriev
 
 load_dotenv()
 
-llm = ChatGroq(model="meta-llama/llama-4-scout-17b-16e-instruct").bind_tools(all_tools)
+llm = ChatGroq(
+    model="llama-3.3-70b-versatile",
+    temperature=0
+).bind_tools(all_tools)
 
 def planner_node(state: AgentState):
     """

@@ -10,7 +10,8 @@ def pdfreader(url: str) -> str:
     """
 
     try:
-        response = requests.get(url)
+        response = requests.get(url, timeout=30)
+        response.raise_for_status()
 
         pdf_bytes = BytesIO(response.content)
         doc = fitz.open(stream=pdf_bytes, filetype="pdf")
@@ -20,14 +21,19 @@ def pdfreader(url: str) -> str:
             text += page.get_text("text")
         doc.close()
 
-        return(text)
+        if not text.strip():
+            return "Error: The PDF was downloaded but no text could be extracted."
+        
+        return text
     
     except requests.exceptions.HTTPError as e:
         return f"Error: Failed to download file. HTTP Status Code: {e.response.status_code}"
     except requests.exceptions.RequestException as e:
         return f"Error: Failed to download file. Network error: {str(e)}"
-    except fitz.errors.EmptyFileError:
-        return "Error: The downloaded file is empty or a corrupted PDF."
+    except RuntimeError as e:
+        if "empty" in str(e).lower() or "cannot open" in str(e).lower():
+            return "Error: The downloaded file is empty or a corrupted PDF."
+        return f"Error: PDF processing failed: {str(e)}"
     except Exception as e:
         return f"Error: An unexpected error occurred: {str(e)}"
 

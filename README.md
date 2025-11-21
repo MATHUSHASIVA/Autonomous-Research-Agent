@@ -58,3 +58,26 @@ To run the agent:
 ```bash
 streamlit run main.py
 ```
+
+
+AI & Machine Learning
+"What are the latest advances in large language models?"
+"Explain how transformer architectures work in deep learning"
+"What is retrieval-augmented generation (RAG) and how does it improve AI systems?"
+"What are the current challenges in AI safety and alignment?"
+Science & Technology
+"What are the recent breakthroughs in quantum computing?"
+"How does CRISPR gene editing work and what are its applications?"
+"What is the current state of fusion energy research?"
+"Explain the latest developments in battery technology for electric vehicles"
+
+Health & Medicine
+"What are the most promising cancer immunotherapy treatments?"
+"How do mRNA vaccines work?"
+"What is the relationship between gut microbiome and mental health?"
+"What are the latest treatments for Alzheimer's disease?"
+Climate & Environment
+"What are the most effective carbon capture technologies?"
+"How does climate change affect ocean ecosystems?"
+"What are the latest renewable energy innovations?"
+"Explain the concept of circular economy and its implementation"

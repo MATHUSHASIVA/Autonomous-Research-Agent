@@ -35,9 +35,19 @@ def retrieve_from_memory(query: str, n_results: int = 3) -> Union[str, List[str]
     """
     Retrieves relevant information from the vector memory based on a query.
     Use this at the *start* of your research to see what you already know.
+    
+    Args:
+        query: The search query to find relevant information
+        n_results: Number of results to return (must be an integer, default is 3)
     """
     if collection is None:
         return "Error: Memory collection is not initialized."
+    
+    # Ensure n_results is an integer
+    try:
+        n_results = int(n_results)
+    except (ValueError, TypeError):
+        n_results = 3
         
     try:
         results = collection.query(
